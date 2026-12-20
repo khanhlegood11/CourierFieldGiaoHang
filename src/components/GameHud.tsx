@@ -10,6 +10,8 @@ import {
   TILE_SIZE,
   TileType,
 } from '../game/types';
+import { useTranslation } from '../i18n/LanguageContext';
+import { LanguageToggle } from './LanguageToggle';
 
 export interface MinimapSnapshot {
   city: GeneratedCity | null;
@@ -174,6 +176,13 @@ export const GameHud: React.FC<GameHudProps> = ({
   onOpenShop,
   onRestart,
 }) => {
+  const {
+    t,
+    translateDistrict,
+    translateParcel,
+    translateBannerLabel,
+    translateBannerDetail,
+  } = useTranslation();
   const starClipId = useId();
   const mapCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const steerRockerRef = useRef<HTMLDivElement | null>(null);
@@ -504,7 +513,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </svg>
                   <span
                     className="absolute inset-0 flex items-center justify-center pt-1 md:pt-1.5 arcade-stroke text-white text-sm md:text-2xl leading-none"
-                    aria-label={`Stage ${hud.level}`}
+                    aria-label={`${t.common.stage} ${hud.level}`}
                   >
                     {hud.level}
                   </span>
@@ -512,7 +521,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
                 <div
                   className="arcade-pill-brown rounded-full h-8 md:h-10 w-[78px] sm:w-28 md:w-40 relative overflow-hidden flex items-center justify-end pr-2 md:pr-3.5 pl-4 md:pl-6"
-                  aria-label={`Deliveries ${hud.deliveredCount} of ${hud.totalStops}`}
+                  aria-label={`${hud.deliveredCount}/${hud.totalStops}`}
                 >
                   <div
                     className={`absolute left-0 top-0 bottom-0 arcade-bar-gold transition-all duration-200 ${
@@ -560,7 +569,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
                 <div
                   className="arcade-pill-brown rounded-full h-8 md:h-10 min-w-[64px] sm:min-w-[96px] md:min-w-[148px] pl-4 md:pl-6 pr-2.5 md:pr-4 flex items-center justify-center gap-1"
-                  aria-label={`Coins ${hud.coins}, Score ${hud.score}`}
+                  aria-label={`${t.common.coins} ${hud.coins}, ${t.status.score} ${hud.score}`}
                 >
                   <span className="arcade-stroke text-white text-sm sm:text-lg md:text-2xl leading-none">
                     {hud.coins.toLocaleString()}
@@ -614,7 +623,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   {hud.hasBumperShield && (
                     <span
                       className="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#38bdf8] border-2 border-[#140c04] shrink-0"
-                      title="Bumper Shield Active"
+                      title={t.hud.bumperShieldActive}
                     />
                   )}
                 </div>
@@ -622,8 +631,8 @@ export const GameHud: React.FC<GameHudProps> = ({
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label="Pause game [P]"
-                  title="Pause [P]"
+                  aria-label={t.hud.pauseAria}
+                  title={t.hud.pauseTitle}
                   onClick={(e) => {
                     e.currentTarget.blur();
                     onPause();
@@ -662,8 +671,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Trigger turbo boost wheel [Shift]"
-                title="Turbo Boost [Shift]"
+                aria-label={t.hud.turboAria}
+                title={t.hud.turboTitle}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   touchControls.boostPulse = true;
@@ -717,7 +726,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   <circle cx="28" cy="29" r="2.6" fill="#ff2430" />
                 </svg>
                 <span className="-mt-1.5 arcade-stroke-sm text-white text-sm sm:text-base uppercase leading-none">
-                  {hud.isBoosting ? 'ACTIVE' : 'TURBO'}
+                  {hud.isBoosting ? t.hud.active : t.hud.turbo}
                 </span>
               </button>
 
@@ -725,8 +734,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Restart level [R]"
-                title="Restart Stage [R]"
+                aria-label={t.hud.retryAria}
+                title={t.hud.retryTitle}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   onRestart();
@@ -781,7 +790,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   <circle cx="33" cy="38" r="1.5" fill="#475569" />
                 </svg>
                 <span className="-mt-1 md:-mt-1.5 arcade-stroke-sm text-white text-[11px] md:text-base uppercase leading-none">
-                  RETRY
+                  {t.hud.retry}
                 </span>
               </button>
 
@@ -789,8 +798,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Open shift quests and rules [J]"
-                title="Shift Quests & Handbook [J]"
+                aria-label={t.hud.questsAria}
+                title={t.hud.questsTitle}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   onOpenQuests();
@@ -859,7 +868,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   />
                 </svg>
                 <span className="-mt-1 md:-mt-1.5 arcade-stroke-sm text-white text-[11px] md:text-base uppercase leading-none">
-                  QUESTS
+                  {t.hud.quests}
                 </span>
               </button>
             </div>
@@ -870,7 +879,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             {hud.isWrongWay && (
               <div className="arcade-pill-brown border-[#1d1205] rounded-full px-4 py-1.5 flex items-center gap-2.5 whitespace-nowrap">
                 <span className="arcade-stroke-sm text-[#ff4d5a] text-sm sm:text-base">
-                  WRONG WAY! KEEP RIGHT
+                  {t.hud.wrongWayDesktop}
                 </span>
                 <span className="w-16 h-3 bg-black/50 rounded-full overflow-hidden border-2 border-[#1d1205]">
                   <span
@@ -898,10 +907,10 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-[#ff5c6a]'
                     }`}
                   >
-                    {hud.bannerEvent.label}
+                    {translateBannerLabel(hud.bannerEvent.label)}
                   </span>
                   <span className="arcade-stroke-sm text-white text-xs sm:text-sm">
-                    {hud.bannerEvent.detail}
+                    {translateBannerDetail(hud.bannerEvent.detail)}
                   </span>
                 </div>
               </div>
@@ -913,8 +922,8 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Activate turbo boost [Shift]"
-              title="Turbo Boost [Shift]"
+              aria-label={t.hud.turboAria}
+              title={t.hud.turboTitle}
               onClick={(e) => {
                 e.currentTarget.blur();
                 touchControls.boostPulse = true;
@@ -950,57 +959,60 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-amber-200/80'
                   }`}
                 >
-                  {hud.isFever ? 'FEVER!' : 'BOOST'}
+                  {hud.isFever ? t.hud.fever : t.hud.boost}
                 </span>
               </div>
             </button>
 
-            {/* Reference 2: Outlined White Clock Icon + MM:SS Timer */}
-            <div className="flex items-center gap-1 md:gap-1.5 md:mt-1.5">
-              <svg
-                viewBox="0 0 28 28"
-                className="w-5 h-5 md:w-7 md:h-7 shrink-0 drop-shadow-sm"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="14"
-                  cy="14"
-                  r="11"
-                  fill="#ffffff"
-                  stroke="#1d1205"
-                  strokeWidth="3.2"
-                />
-                <path
-                  d="M14 8v6.2l4 3"
-                  stroke="#1d1205"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-              </svg>
-              <span
-                className={`arcade-stroke text-base sm:text-xl md:text-2xl leading-none ${
-                  isLowTime ? 'text-[#ff5964]' : 'text-white'
-                }`}
-                aria-label={`${hud.timeRemainingSec} seconds left`}
-              >
-                {formatClock(hud.timeRemainingSec)}
-              </span>
+            {/* Reference 2: Outlined White Clock Icon + MM:SS Timer + Language Toggle */}
+            <div className="flex items-center gap-1.5 md:mt-1.5">
+              <div className="flex items-center gap-1 md:gap-1.5">
+                <svg
+                  viewBox="0 0 28 28"
+                  className="w-5 h-5 md:w-7 md:h-7 shrink-0 drop-shadow-sm"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="14"
+                    cy="14"
+                    r="11"
+                    fill="#ffffff"
+                    stroke="#1d1205"
+                    strokeWidth="3.2"
+                  />
+                  <path
+                    d="M14 8v6.2l4 3"
+                    stroke="#1d1205"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+                <span
+                  className={`arcade-stroke text-base sm:text-xl md:text-2xl leading-none ${
+                    isLowTime ? 'text-[#ff5964]' : 'text-white'
+                  }`}
+                  aria-label={`${hud.timeRemainingSec}s`}
+                >
+                  {formatClock(hud.timeRemainingSec)}
+                </span>
+              </div>
+              <LanguageToggle variant="hud" align="right" />
             </div>
 
             <div className="mt-0.5 md:mt-1 arcade-pill-brown rounded-full px-2.5 md:px-3 py-0.5 flex items-center gap-1.5 md:gap-2">
               <span className="arcade-stroke-sm text-[#ffee1f] text-[10px] md:text-xs leading-none">
-                {hud.score.toLocaleString()} PTS
+                {hud.score.toLocaleString()} {t.common.pts}
               </span>
               {hud.greenWaveTimer > 0 && (
                 <span className="arcade-stroke-sm text-[#6bf25c] text-[10px] md:text-xs leading-none">
-                  · WAVE
+                  · {t.hud.wave}
                 </span>
               )}
               {hud.ticketsCount > 0 && (
                 <span className="arcade-stroke-sm text-[#ff6b78] text-[10px] md:text-xs leading-none">
-                  · {hud.ticketsCount} TKT
+                  · {hud.ticketsCount} {t.hud.tkt}
                 </span>
               )}
             </div>
@@ -1038,9 +1050,9 @@ export const GameHud: React.FC<GameHudProps> = ({
               <span className="arcade-stroke-sm text-[#ffee1f] text-[10px] sm:text-xs uppercase tracking-wider leading-none mb-1">
                 {hud.countdownStage === 0
                   ? hud.rocketStartStatus === 'launched'
-                    ? 'TURBO ROCKET LAUNCH!'
-                    : 'SHIFT STARTED!'
-                  : `STAGE ${hud.level} · ${hud.districtName}`}
+                    ? t.hud.rocketLaunch
+                    : t.hud.shiftStarted
+                  : `${t.common.stage} ${hud.level} · ${translateDistrict(hud.districtName)}`}
               </span>
               <span
                 className={`arcade-stroke-lg leading-none ${
@@ -1051,7 +1063,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                       : 'text-[#ffee1f] text-6xl sm:text-7xl'
                 }`}
               >
-                {hud.countdownStage === 0 ? 'GO!' : hud.countdownStage}
+                {hud.countdownStage === 0 ? t.hud.go : hud.countdownStage}
               </span>
             </div>
           </div>
@@ -1070,20 +1082,20 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 {hud.rocketStartStatus === 'primed' ? (
-                  'ROCKET START CHARGED! KEEP HOLDING!'
+                  t.hud.rocketCharged
                 ) : hud.rocketStartStatus === 'sputter' ? (
-                  'TOO EARLY! RELEASE & HOLD ON 1!'
+                  t.hud.tooEarly
                 ) : hud.countdownStage === 1 ? (
                   <>
                     <span className="md:hidden">
-                      HOLD SCREEN NOW FOR ROCKET START!
+                      {t.hud.holdScreenRocket}
                     </span>
                     <span className="hidden md:inline">
-                      HOLD GAS [W / ▲] NOW FOR ROCKET START!
+                      {t.hud.holdGasRocket}
                     </span>
                   </>
                 ) : (
-                  'SPOT YOUR ROUTE · READY ON 1!'
+                  t.hud.spotRoute
                 )}
               </span>
             </div>
@@ -1103,14 +1115,10 @@ export const GameHud: React.FC<GameHudProps> = ({
             tabIndex={-1}
             data-testid="hud-demo-timer-btn"
             aria-label={
-              hud.demoActive
-                ? 'Stop 45s demo reel [T]'
-                : 'Start 45s demo reel [T]'
+              hud.demoActive ? t.hud.demoStopAria : t.hud.demoStartAria
             }
             title={
-              hud.demoActive
-                ? 'Click to Stop Demo Reel [T / Esc]'
-                : '45s Hands-Free Gameplay Demo Reel [T]'
+              hud.demoActive ? t.hud.demoStopTitle : t.hud.demoStartTitle
             }
             onClick={(e) => {
               e.currentTarget.blur();
@@ -1163,8 +1171,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label={muted ? 'Unmute audio [M]' : 'Mute audio [M]'}
-            title="Mute / Unmute [M]"
+            aria-label={muted ? t.common.unmuteAudio : t.common.muteAudio}
+            title={`${t.common.muteAudio} [M]`}
             onClick={(e) => {
               e.currentTarget.blur();
               onToggleMute();
@@ -1209,8 +1217,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label="Honk musical horn [Q]"
-            title="Musical Horn [Q] — Calms Scooters & Hurries Ducklings!"
+            aria-label={t.hud.hornAria}
+            title={t.hud.hornTitle}
             onClick={(e) => {
               e.currentTarget.blur();
               touchControls.hornPulse = true;
@@ -1238,7 +1246,7 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label="Deliver parcel to active stop [Space]"
+            aria-label={t.hud.deliverAria}
             onClick={(e) => {
               e.currentTarget.blur();
               touchControls.deliverPulse = true;
@@ -1301,8 +1309,8 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </div>
                   <div className="text-[11px] font-extrabold text-[#5c3809] truncate mt-0.5 max-w-[175px]">
                     {hud.nextParcelKind === ParcelKind.HotExpress
-                      ? `HOT (${Math.round(hud.thermalPct * 100)}%) · ${hud.nextParcelLabel}`
-                      : hud.nextParcelLabel}
+                      ? `${t.hud.hotPrefix} (${Math.round(hud.thermalPct * 100)}%) · ${translateParcel(hud.nextParcelLabel)}`
+                      : translateParcel(hud.nextParcelLabel)}
                   </div>
                 </div>
               </div>
@@ -1356,20 +1364,20 @@ export const GameHud: React.FC<GameHudProps> = ({
 
               <span className="arcade-stroke-sm text-white text-lg leading-none whitespace-nowrap">
                 {hud.needsBrakeForLarge
-                  ? `BRAKE [S/↓] · +${activeRewardPoints}`
+                  ? `${t.hud.brakeAction} · +${activeRewardPoints}`
                   : hud.canBullseyeToss
-                    ? `BULLSEYE [SPACE]! · +${activeRewardPoints + 85}`
+                    ? `${t.hud.bullseyeAction} · +${activeRewardPoints + 85}`
                     : hud.canExpressToss
-                      ? `DELIVER [SPACE] · +${activeRewardPoints}`
+                      ? `${t.hud.deliverAction} · +${activeRewardPoints}`
                       : hud.nextParcelKind === ParcelKind.Large
-                        ? `LARGE CRATE · +${activeRewardPoints}`
+                        ? `${t.hud.largeCrate} · +${activeRewardPoints}`
                         : hud.nextParcelKind === ParcelKind.HotExpress
-                          ? `HOT EXPRESS · +${activeRewardPoints}`
+                          ? `${t.hud.hotExpress} · +${activeRewardPoints}`
                           : hud.nextParcelKind === ParcelKind.Fragile
                             ? hud.fragileIntact
-                              ? `FRAGILE · +${activeRewardPoints}`
-                              : `BUMPED · +${activeRewardPoints}`
-                            : `TOSS [SPACE] · +${activeRewardPoints}`}
+                              ? `${t.hud.fragile} · +${activeRewardPoints}`
+                              : `${t.hud.bumped} · +${activeRewardPoints}`
+                            : `${t.hud.tossAction} · +${activeRewardPoints}`}
               </span>
             </div>
           </button>
@@ -1377,8 +1385,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label="Open garage shop and lucky spin [G]"
-            title="Garage Fleet, Toppers & Lucky Spin [G]"
+            aria-label={t.hud.shopAria}
+            title={t.hud.shopTitle}
             onClick={(e) => {
               e.currentTarget.blur();
               onOpenShop();
@@ -1439,7 +1447,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               />
             </svg>
             <span className="-mt-2.5 arcade-stroke-sm text-white text-base uppercase leading-tight">
-              SHOP
+              {t.hud.shop}
             </span>
           </button>
         </div>
@@ -1456,7 +1464,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               {hud.isWrongWay ? (
                 <div className="arcade-pill-brown border-[#1d1205] rounded-full px-2.5 py-0.5 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="arcade-stroke-sm text-[#ff4d5a] text-[11px] leading-none">
-                    WRONG WAY · KEEP RIGHT
+                    {t.hud.wrongWayMobile}
                   </span>
                   <span className="w-10 h-2 bg-black/50 rounded-full overflow-hidden border border-[#1d1205]">
                     <span
@@ -1481,7 +1489,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-[#ff5c6a]'
                     }`}
                   >
-                    {hud.bannerEvent.label}
+                    {translateBannerLabel(hud.bannerEvent.label)}
                   </span>
                 </div>
               ) : null}
@@ -1493,7 +1501,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+              aria-label={muted ? t.common.unmuteAudio : t.common.muteAudio}
               onClick={(e) => {
                 e.currentTarget.blur();
                 onToggleMute();
@@ -1538,7 +1546,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Honk musical horn"
+              aria-label={t.hud.hornAria}
               onPointerDown={(e) => {
                 e.preventDefault();
                 touchControls.hornPulse = true;
@@ -1565,7 +1573,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Tap to deliver parcel to active stop"
+              aria-label={t.hud.deliverAria}
               onPointerDown={(e) => {
                 e.preventDefault();
                 touchControls.deliverPulse = true;
@@ -1583,21 +1591,21 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </div>
                   <div className="arcade-stroke-sm text-white text-[11px] leading-tight truncate">
                     {hud.needsBrakeForLarge
-                      ? `HOLD BRAKE · +${activeRewardPoints}`
+                      ? `${t.hud.holdBrakeMobile} · +${activeRewardPoints}`
                       : hud.canBullseyeToss
-                        ? `BULLSEYE TAP! +${activeRewardPoints + 85}`
+                        ? `${t.hud.bullseyeTapMobile} +${activeRewardPoints + 85}`
                         : hud.canExpressToss
-                          ? `TAP TO DELIVER! +${activeRewardPoints}`
+                          ? `${t.hud.tapDeliverMobile} +${activeRewardPoints}`
                           : `${
                               hud.nextParcelKind === ParcelKind.Large
-                                ? 'CRATE'
+                                ? t.hud.crateShort
                                 : hud.nextParcelKind === ParcelKind.HotExpress
-                                  ? `HOT ${Math.round(hud.thermalPct * 100)}%`
+                                  ? `${t.hud.hotPrefix} ${Math.round(hud.thermalPct * 100)}%`
                                   : hud.nextParcelKind === ParcelKind.Fragile
                                     ? hud.fragileIntact
-                                      ? 'FRAGILE'
-                                      : 'BUMPED'
-                                    : 'PARCEL'
+                                      ? t.hud.fragile
+                                      : t.hud.bumped
+                                    : t.hud.parcelShort
                             } · +${activeRewardPoints}`}
                   </div>
                 </div>
@@ -1629,7 +1637,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Open garage shop"
+              aria-label={t.hud.shopAria}
               onClick={(e) => {
                 e.currentTarget.blur();
                 onOpenShop();
@@ -1727,23 +1735,27 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Steer left"
+                aria-label={t.hud.steerLeft}
                 className={`arcade-btn-gold h-[56px] rounded-2xl flex items-center justify-center cursor-pointer transition-transform ${
                   steerUiSide === 'left' ? 'translate-y-0.5 brightness-110' : ''
                 }`}
               >
-                <span className="arcade-stroke-sm text-white text-xs">LEFT</span>
+                <span className="arcade-stroke-sm text-white text-xs">
+                  {t.hud.steerLeft}
+                </span>
               </button>
 
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Steer right"
+                aria-label={t.hud.steerRight}
                 className={`arcade-btn-gold h-[56px] rounded-2xl flex items-center justify-center cursor-pointer transition-transform ${
                   steerUiSide === 'right' ? 'translate-y-0.5 brightness-110' : ''
                 }`}
               >
-                <span className="arcade-stroke-sm text-white text-xs">RIGHT</span>
+                <span className="arcade-stroke-sm text-white text-xs">
+                  {t.hud.steerRight}
+                </span>
               </button>
             </div>
 
@@ -1779,7 +1791,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-amber-200/80'
                   }`}
                 >
-                  {hud.isFever ? 'FEVER!' : 'BOOST'}
+                  {hud.isFever ? t.hud.fever : t.hud.boost}
                 </span>
               </div>
             </button>
@@ -1818,10 +1830,10 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 <span className="arcade-stroke-sm text-[#ff5964] text-xs leading-none">
-                  BRAKE
+                  {t.hud.brake}
                 </span>
                 <span className="text-[10px] font-extrabold text-[#493214] leading-tight mt-0.5">
-                  STOP
+                  {t.hud.stop}
                 </span>
               </button>
 
@@ -1857,10 +1869,10 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 <span className="arcade-stroke-sm text-white text-sm leading-none">
-                  DRIVE
+                  {t.hud.drive}
                 </span>
                 <span className="text-[10px] font-extrabold text-[#0b3b12] leading-tight mt-0.5">
-                  GO ▲
+                  {t.hud.goArrow}
                 </span>
               </button>
             </div>
@@ -1878,7 +1890,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             width={106}
             height={106}
             data-testid="hud-minimap"
-            aria-label="Courier GPS route minimap"
+            aria-label={t.hud.minimapAria}
             className="block w-[72px] h-[72px] md:w-[106px] md:h-[106px] rounded-lg md:rounded-xl border-2 border-[#140c04]"
           />
           <div className="w-full flex items-center justify-between px-1 md:px-1.5 pt-0.5 md:pt-1">
